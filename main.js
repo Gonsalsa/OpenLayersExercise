@@ -36,7 +36,7 @@ const pointLayer = new VectorLayer({
 const clickPointCoords = fromLonLat([13.73, 57.36]);
 const pointFeat = new Feature({ geometry: new Point(clickPointCoords) });
 pointFeat.set("type", "origin"); // Set a custom property to identify the feature
-const vectorSourceClick = new VectorSource( { features: [pointFeat] });
+const vectorSourceClick = new VectorSource({ features: [pointFeat] });
 const clickLayer = new VectorLayer({
   source: vectorSourceClick,
   style: new Style({
@@ -59,7 +59,7 @@ const map = new Map({
   ],
   view: new View({
     center: centerCoords,
-    zoom: 2,
+    zoom: 10,
   }),
 });
 
@@ -76,16 +76,15 @@ document.getElementById("clear-btn").addEventListener("click", function () {
     .filter((feature) => feature.get("type") === "newPoint") // Only get the points with the type "newPoint"
     .forEach((feature) => vectorSourceClick.removeFeature(feature)); // Removes the filetered features from the vector source
   updateCounter(); // Update the points counter
-    
 });
 
-document.getElementById("forsheda-btn").addEventListener("click", function() {
+document.getElementById("forsheda-btn").addEventListener("click", function () {
   map.getView().animate({
     center: centerCoords,
-    zoom: 19,
+    zoom: 17,
     duration: 2000, // Animation duration in milliseconds
-  })
-})
+  });
+});
 
 map.on("click", function (event) {
   const lonLat = toLonLat(event.coordinate); // Convert the clicked coordinate to lon/lat
